@@ -1,38 +1,183 @@
-.App {
-  text-align: center;
+* {
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.app {
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  align-items: center;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  padding: 20px;
+}
+
+/* Main card animation */
+.qr-card {
+  width: 400px;
+  padding: 40px;
+  background: white;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+
+  animation: cardEntrance 0.8s ease-out;
+}
+
+/* Heading */
+.qr-card h1 {
+  margin-bottom: 10px;
+  color: #222;
+  animation: fadeDown 0.8s ease-out;
+}
+
+.subtitle {
+  color: #777;
+  margin-bottom: 30px;
+  animation: fadeUp 1s ease-out;
+}
+
+/* QR container */
+.qr-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+/* QR animation */
+.qr-animation {
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+
+  animation: qrAppear 0.5s ease-out;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.qr-animation:hover {
+  transform: scale(1.05) rotate(1deg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Input */
+input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  font-size: 16px;
+  outline: none;
+
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 15px rgba(102, 126, 234, 0.25);
+  transform: scale(1.02);
+}
+
+/* Button */
+button {
+  margin-top: 18px;
+  padding: 13px 30px;
+  border: none;
+  border-radius: 12px;
+
+  background: linear-gradient(135deg, #667eea, #764ba2);
   color: white;
+
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
 }
 
-.App-link {
-  color: #61dafb;
+button:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
 }
 
-@keyframes App-logo-spin {
+button:active {
+  transform: scale(0.95);
+}
+
+/* Card entrance */
+@keyframes cardEntrance {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
   }
+
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
+}
+
+/* Heading animation */
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Subtitle animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* QR animation */
+@keyframes qrAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-10deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+.button-container {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.button-container button {
+  margin-top: 0;
+}
+
+.download-btn {
+  background: linear-gradient(135deg, #11998e, #38ef7d);
+}
+
+.download-btn:hover {
+  box-shadow: 0 10px 25px rgba(17, 153, 142, 0.35);
+}
+
+.reset-btn {
+  background: linear-gradient(135deg, #667eea, #764ba2);
 }
